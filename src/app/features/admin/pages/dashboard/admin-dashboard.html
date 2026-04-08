@@ -1,0 +1,22 @@
+<div class="admin-dashboard">
+
+  <h1 class="admin-dashboard__title">Organization Overview</h1>
+
+  @if (!hasOrg()) {
+    <div class="admin-dashboard__notice">
+      Organization data unavailable. The backend needs to return organization ID for admin users via <code>GET /users/me</code>.
+    </div>
+  } @else {
+    <section class="admin-dashboard__metrics">
+      @for (metric of metrics(); track metric.label) {
+        <div class="metric-card">
+          <span class="metric-card__label">{{ metric.label }}</span>
+          <span class="metric-card__value metric-card__value--{{ metric.colorClass }}">
+            @if (isLoading()) { — } @else { {{ metric.value }} }
+          </span>
+        </div>
+      }
+    </section>
+  }
+
+</div>

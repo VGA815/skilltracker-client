@@ -1,0 +1,316 @@
+<div class="emp-detail">
+
+  @if (isLoading()) {
+    <div class="emp-detail__loading">Loading…</div>
+  } @else if (plans().length === 0) {
+
+    <!-- ── No plans: create first plan ──────────────────────────────────────── -->
+    <nav class="emp-detail__breadcrumb">
+      <a class="emp-detail__breadcrumb-link" routerLink="/manager/employees">Employees</a>
+      <span class="emp-detail__breadcrumb-sep">/</span>
+      <span class="emp-detail__breadcrumb-current">New Plan</span>
+    </nav>
+
+    @if (!showCreatePlanForm()) {
+      <div class="emp-detail__no-plan">
+        <p class="emp-detail__empty-text">No development plan found for this employee.</p>
+        <button class="btn-primary" (click)="showCreatePlanForm.set(true)">+ Create Development Plan</button>
+      </div>
+    } @else {
+      <div class="emp-form-panel">
+        <h2 class="emp-form-panel__title">New Development Plan</h2>
+        @if (saveError()) { <div class="emp-form-panel__error">{{ saveError() }}</div> }
+        <div class="emp-form-row">
+          <label class="emp-form-label">Plan Title *</label>
+          <input class="emp-form-input" type="text" placeholder="e.g. Q2 2026 Development Plan" [(ngModel)]="createPlanTitle" />
+        </div>
+        <div class="emp-form-row">
+          <label class="emp-form-label">Description</label>
+          <textarea class="emp-form-input emp-form-textarea" placeholder="Optional…" [(ngModel)]="createPlanDescription"></textarea>
+        </div>
+        <div class="emp-form-2col">
+          <div class="emp-form-row">
+            <label class="emp-form-label">Start Date</label>
+            <input class="emp-form-input" type="date" [(ngModel)]="createPlanStartDate" />
+          </div>
+          <div class="emp-form-row">
+            <label class="emp-form-label">End Date</label>
+            <input class="emp-form-input" type="date" [(ngModel)]="createPlanEndDate" />
+          </div>
+        </div>
+        <div class="emp-form-actions">
+          <button class="btn-ghost" (click)="showCreatePlanForm.set(false)">Cancel</button>
+          <button class="btn-primary" [disabled]="isSaving() || !createPlanTitle.trim()" (click)="createPlan()">
+            {{ isSaving() ? 'Creating…' : 'Create Plan' }}
+          </button>
+        </div>
+      </div>
+    }
+
+  } @else {
+
+    <!-- ── Breadcrumb ────────────────────────────────────────────────────────── -->
+    <nav class="emp-detail__breadcrumb">
+      <a class="emp-detail__breadcrumb-link" routerLink="/manager/employees">Employees</a>
+      <span class="emp-detail__breadcrumb-sep">/</span>
+      <span class="emp-detail__breadcrumb-current">{{ plan()!.name }}</span>
+    </nav>
+
+    <!-- ── Plan tabs (only when multiple plans) ──────────────────────────────── -->
+    @if (plans().length > 1) {
+      <div class="emp-plan-tabs">
+        @for (p of plans(); track p.id) {
+          <button
+            class="emp-plan-tabs__tab"
+            [class.emp-plan-tabs__tab--active]="p.id === activePlanId()"
+            (click)="selectPlan(p.id)"
+          >{{ p.name }}</button>
+        }
+        <button class="emp-plan-tabs__new" (click)="plans.set([]); showCreatePlanForm.set(true)">+ New Plan</button>
+      </div>
+    }
+
+    <!-- ── Plan header ───────────────────────────────────────────────────────── -->
+    @if (!editingPlan()) {
+      <div class="emp-detail__top">
+        <div class="emp-detail__title-area">
+          <h1 class="emp-detail__title">{{ plan()!.name }}</h1>
+          <span class="emp-detail__subtitle">
+            {{ plan()!.status }}
+            <span class="emp-detail__dot">•</span>
+            Due: {{ plan()!.dueDate }}
+          </span>
+        </div>
+        <div class="emp-detail__actions">
+          @if (plans().length === 1) {
+            <button class="btn-ghost btn--sm" (click)="showCreatePlanForm.set(!showCreatePlanForm())">+ New Plan</button>
+          }
+          <button class="btn-ghost btn--sm" (click)="startEditPlan()">Edit Plan</button>
+          @if (plan()!.status === 'Draft') {
+            <button class="btn-activate btn--sm" [disabled]="isSaving()" (click)="activatePlan()">
+              {{ isSaving() ? '…' : 'Activate' }}
+            </button>
+          }
+          <button class="btn-primary btn--sm" (click)="showAddGoalForm.set(!showAddGoalForm()); saveError.set(null)">
+            {{ showAddGoalForm() ? '✕ Cancel' : '+ Add Goal' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Create plan form (new plan for same employee) -->
+      @if (showCreatePlanForm()) {
+        <div class="emp-form-panel">
+          <h2 class="emp-form-panel__title">New Development Plan</h2>
+          @if (saveError()) { <div class="emp-form-panel__error">{{ saveError() }}</div> }
+          <div class="emp-form-row">
+            <label class="emp-form-label">Plan Title *</label>
+            <input class="emp-form-input" type="text" placeholder="e.g. Q3 2026 Development Plan" [(ngModel)]="createPlanTitle" />
+          </div>
+          <div class="emp-form-row">
+            <label class="emp-form-label">Description</label>
+            <textarea class="emp-form-input emp-form-textarea" placeholder="Optional…" [(ngModel)]="createPlanDescription"></textarea>
+          </div>
+          <div class="emp-form-2col">
+            <div class="emp-form-row">
+              <label class="emp-form-label">Start Date</label>
+              <input class="emp-form-input" type="date" [(ngModel)]="createPlanStartDate" />
+            </div>
+            <div class="emp-form-row">
+              <label class="emp-form-label">End Date</label>
+              <input class="emp-form-input" type="date" [(ngModel)]="createPlanEndDate" />
+            </div>
+          </div>
+          <div class="emp-form-actions">
+            <button class="btn-ghost" (click)="showCreatePlanForm.set(false)">Cancel</button>
+            <button class="btn-primary" [disabled]="isSaving() || !createPlanTitle.trim()" (click)="createPlan()">
+              {{ isSaving() ? 'Creating…' : 'Create Plan' }}
+            </button>
+          </div>
+        </div>
+      }
+
+    } @else {
+
+      <!-- ── Edit plan form ──────────────────────────────────────────────────── -->
+      <div class="emp-form-panel">
+        <h2 class="emp-form-panel__title">Edit Plan</h2>
+        @if (saveError()) { <div class="emp-form-panel__error">{{ saveError() }}</div> }
+        <div class="emp-form-row">
+          <label class="emp-form-label">Plan Title *</label>
+          <input class="emp-form-input" type="text" [(ngModel)]="editPlanTitle" />
+        </div>
+        <div class="emp-form-row">
+          <label class="emp-form-label">Description</label>
+          <textarea class="emp-form-input emp-form-textarea" [(ngModel)]="editPlanDescription"></textarea>
+        </div>
+        <div class="emp-form-2col">
+          <div class="emp-form-row">
+            <label class="emp-form-label">Start Date</label>
+            <input class="emp-form-input" type="date" [(ngModel)]="editPlanStartDate" />
+          </div>
+          <div class="emp-form-row">
+            <label class="emp-form-label">End Date</label>
+            <input class="emp-form-input" type="date" [(ngModel)]="editPlanEndDate" />
+          </div>
+        </div>
+        <div class="emp-form-actions">
+          <button class="btn-ghost" (click)="cancelEditPlan()">Cancel</button>
+          <button class="btn-primary" [disabled]="isSaving() || !editPlanTitle.trim()" (click)="savePlan()">
+            {{ isSaving() ? 'Saving…' : 'Save Plan' }}
+          </button>
+        </div>
+      </div>
+
+    }
+
+    <!-- ── Add goal form ─────────────────────────────────────────────────────── -->
+    @if (showAddGoalForm() && !editingPlan()) {
+      <div class="emp-form-panel">
+        <h2 class="emp-form-panel__title">Add Goal</h2>
+        @if (saveError()) { <div class="emp-form-panel__error">{{ saveError() }}</div> }
+        <div class="emp-form-row">
+          <label class="emp-form-label">Goal Title *</label>
+          <input class="emp-form-input" type="text" placeholder="e.g. Master TypeScript" [(ngModel)]="addGoalTitle" />
+        </div>
+        <div class="emp-form-row">
+          <label class="emp-form-label">Skill Area</label>
+          <input class="emp-form-input" type="text" placeholder="e.g. Frontend Development" [(ngModel)]="addGoalSkillArea" />
+        </div>
+        <div class="emp-form-row">
+          <label class="emp-form-label">Description</label>
+          <textarea class="emp-form-input emp-form-textarea" placeholder="Optional…" [(ngModel)]="addGoalDescription"></textarea>
+        </div>
+        <div class="emp-form-actions">
+          <button class="btn-ghost" (click)="cancelAddGoal()">Cancel</button>
+          <button class="btn-primary" [disabled]="isSaving() || !addGoalTitle.trim()" (click)="addGoal()">
+            {{ isSaving() ? 'Saving…' : 'Add Goal' }}
+          </button>
+        </div>
+      </div>
+    }
+
+    <!-- ── Goals ─────────────────────────────────────────────────────────────── -->
+    <div class="emp-detail__goals">
+      @for (goal of plan()!.goals; track goal.id) {
+
+        @if (editingGoalId() === goal.id) {
+
+          <!-- Edit goal form -->
+          <div class="emp-form-panel">
+            <h2 class="emp-form-panel__title">Edit Goal</h2>
+            @if (saveError()) { <div class="emp-form-panel__error">{{ saveError() }}</div> }
+            <div class="emp-form-row">
+              <label class="emp-form-label">Goal Title *</label>
+              <input class="emp-form-input" type="text" [(ngModel)]="editGoalTitle" />
+            </div>
+            <div class="emp-form-row">
+              <label class="emp-form-label">Skill Area</label>
+              <input class="emp-form-input" type="text" [(ngModel)]="editGoalSkillArea" />
+            </div>
+            <div class="emp-form-row">
+              <label class="emp-form-label">Description</label>
+              <textarea class="emp-form-input emp-form-textarea" [(ngModel)]="editGoalDescription"></textarea>
+            </div>
+            <div class="emp-form-actions">
+              <button class="btn-ghost" (click)="cancelEditGoal()">Cancel</button>
+              <button class="btn-primary" [disabled]="isSaving() || !editGoalTitle.trim()" (click)="saveGoal()">
+                {{ isSaving() ? 'Saving…' : 'Save Goal' }}
+              </button>
+            </div>
+          </div>
+
+        } @else {
+
+          <div class="mgr-goal-card">
+            <div class="mgr-goal-card__header">
+              <div class="mgr-goal-card__header-left">
+                <span class="mgr-goal-card__name">{{ goal.title }}</span>
+                @if (goal.skillArea) {
+                  <span class="mgr-goal-card__skill">{{ goal.skillArea }}</span>
+                }
+              </div>
+              <div class="mgr-goal-card__header-right">
+                <span class="mgr-goal-card__count">{{ completedTasks(goal) }}/{{ goal.tasks.length }} tasks</span>
+                <button class="mgr-goal-card__edit-btn" (click)="startEditGoal(goal)">Edit</button>
+              </div>
+            </div>
+
+            <div class="mgr-goal-card__tasks">
+              @for (task of goal.tasks; track task.id) {
+
+                @if (editingTaskId() === task.id) {
+                  <!-- Edit task inline -->
+                  <div class="mgr-task-edit">
+                    @if (saveError()) { <div class="emp-form-panel__error emp-form-panel__error--sm">{{ saveError() }}</div> }
+                    <input class="emp-form-input" type="text" placeholder="Task title *" [(ngModel)]="editTaskTitle" />
+                    <div class="emp-form-2col">
+                      <div class="emp-form-row">
+                        <label class="emp-form-label">Due Date</label>
+                        <input class="emp-form-input" type="date" [(ngModel)]="editTaskDueDate" />
+                      </div>
+                    </div>
+                    <textarea class="emp-form-input emp-form-textarea emp-form-textarea--sm" placeholder="Description (optional)" [(ngModel)]="editTaskDescription"></textarea>
+                    <div class="emp-form-actions emp-form-actions--sm">
+                      <button class="btn-ghost btn--sm" (click)="cancelEditTask()">Cancel</button>
+                      <button class="btn-primary btn--sm" [disabled]="isSaving() || !editTaskTitle.trim()" (click)="saveTask()">
+                        {{ isSaving() ? 'Saving…' : 'Save Task' }}
+                      </button>
+                    </div>
+                  </div>
+                } @else {
+                  <div class="mgr-task-row">
+                    <span class="mgr-task-row__dot mgr-task-row__dot--{{ taskStatusClass(task.status) }}"></span>
+                    <span class="mgr-task-row__name">{{ task.title }}</span>
+                    <span class="mgr-task-row__badge mgr-task-row__badge--{{ taskStatusClass(task.status) }}">
+                      {{ statusLabel(task.status) }}
+                    </span>
+                    <button class="mgr-task-row__edit" (click)="startEditTask(task, goal.id)">Edit</button>
+                  </div>
+                }
+
+              }
+            </div>
+
+            @if (addingTaskForGoalId() === goal.id) {
+              <div class="mgr-goal-card__task-form">
+                @if (saveError()) { <div class="emp-form-panel__error emp-form-panel__error--sm">{{ saveError() }}</div> }
+                <input class="emp-form-input" type="text" placeholder="Task title *" [(ngModel)]="addTaskTitle" />
+                <div class="emp-form-2col">
+                  <div class="emp-form-row">
+                    <label class="emp-form-label">Due Date</label>
+                    <input class="emp-form-input" type="date" [(ngModel)]="addTaskDueDate" />
+                  </div>
+                </div>
+                <textarea class="emp-form-input emp-form-textarea emp-form-textarea--sm" placeholder="Description (optional)" [(ngModel)]="addTaskDescription"></textarea>
+                <div class="emp-form-actions emp-form-actions--sm">
+                  <button class="btn-ghost btn--sm" (click)="cancelAddTask()">Cancel</button>
+                  <button class="btn-primary btn--sm" [disabled]="isSaving() || !addTaskTitle.trim()" (click)="addTask(goal.id)">
+                    {{ isSaving() ? 'Saving…' : 'Add Task' }}
+                  </button>
+                </div>
+              </div>
+            }
+
+            <div class="mgr-goal-card__footer">
+              <button
+                class="mgr-goal-card__add-task"
+                (click)="openAddTask(goal.id)"
+                [disabled]="addingTaskForGoalId() !== null || editingTaskId() !== null"
+              >+ Add Task</button>
+            </div>
+          </div>
+
+        }
+      }
+
+      @if (plan()!.goals.length === 0 && !showAddGoalForm() && !editingPlan()) {
+        <div class="emp-detail__empty-state">
+          <p class="emp-detail__empty-text">No goals defined yet.</p>
+          <button class="btn-ghost" (click)="showAddGoalForm.set(true)">+ Add First Goal</button>
+        </div>
+      }
+    </div>
+
+  }
+
+</div>

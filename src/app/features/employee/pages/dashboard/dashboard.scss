@@ -1,0 +1,149 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.dashboard {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-6;
+  width: 100%;
+
+  // ── Header ────────────────────────────────────────────────────────────────
+
+  &__header {
+    @include m.flex(row, space-between, center);
+    width: 100%;
+  }
+
+  &__title-area {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-1;
+  }
+
+  &__welcome {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+  }
+
+  &__username {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+  }
+
+  // ── Metrics ───────────────────────────────────────────────────────────────
+
+  &__metrics {
+    @include m.flex(row, flex-start, flex-start);
+    gap: v.$space-4;
+    flex-wrap: wrap;
+  }
+
+  // ── Plans ─────────────────────────────────────────────────────────────────
+
+  &__plans {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-3;
+    width: 100%;
+  }
+
+  &__plans-title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-xl;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+  }
+}
+
+// ── Metric Card ─────────────────────────────────────────────────────────────
+
+.metric-card {
+  @include m.card;
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-2;
+  padding: v.$space-4 v.$space-5;
+  min-width: 160px;
+
+  &__label {
+    @include m.label;
+  }
+
+  &__value {
+    font-family: v.$font-data;
+    font-size: v.$font-size-metric;
+    font-weight: v.$fw-bold;
+    line-height: 1;
+
+    &--blue   { color: v.$accent; }
+    &--yellow { color: v.$warning; }
+    &--green  { color: v.$success; }
+    &--red    { color: v.$danger; }
+  }
+}
+
+// ── Plan Row ────────────────────────────────────────────────────────────────
+
+.plan-row {
+  @include m.card;
+  @include m.flex(row, space-between, center);
+  padding: 14px v.$space-4;
+  width: 100%;
+  transition: v.$transition;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    border-color: v.$accent;
+  }
+
+  &__left {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-3;
+  }
+
+  &__name {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    font-weight: v.$fw-medium;
+    color: v.$text;
+    white-space: nowrap;
+  }
+
+  &__status {
+    &--active {
+      @include m.status-badge(
+        rgba(63, 185, 80, 0.12),
+        rgba(63, 185, 80, 0.25),
+        v.$success
+      );
+    }
+
+    &--draft {
+      @include m.status-badge(
+        rgba(210, 153, 34, 0.12),
+        rgba(210, 153, 34, 0.25),
+        v.$warning
+      );
+    }
+  }
+
+  &__right {
+    @include m.flex(row, flex-end, center);
+    gap: v.$space-6;
+  }
+
+  &__goals {
+    font-family: v.$font-data;
+    font-size: 13px;
+    font-weight: v.$fw-medium;
+    color: v.$text-muted;
+    white-space: nowrap;
+  }
+
+  &__date {
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    color: v.$text-dim;
+    white-space: nowrap;
+  }
+}

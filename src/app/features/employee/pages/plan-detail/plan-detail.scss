@@ -1,0 +1,180 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.plan-detail {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-6;
+  width: 100%;
+
+  // ── Breadcrumb ───────────────────────────────────────────────────────────────
+
+  &__breadcrumb {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-2;
+    font-family: v.$font-data;
+    font-size: 13px;
+    color: v.$text-dim;
+  }
+
+  &__breadcrumb-link {
+    color: v.$text-dim;
+    text-decoration: none;
+    transition: v.$transition;
+
+    &:hover { color: v.$text-muted; }
+  }
+
+  &__breadcrumb-sep {
+    color: v.$text-dim;
+    user-select: none;
+  }
+
+  &__breadcrumb-current {
+    color: v.$text-muted;
+  }
+
+  // ── Header ───────────────────────────────────────────────────────────────────
+
+  &__header {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-2;
+  }
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__meta {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-3;
+  }
+
+  &__due {
+    font-family: v.$font-data;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+  }
+
+  &__status {
+    &--active {
+      @include m.status-badge(
+        rgba(63, 185, 80, 0.12),
+        rgba(63, 185, 80, 0.25),
+        v.$success
+      );
+    }
+
+    &--draft {
+      @include m.status-badge(
+        rgba(210, 153, 34, 0.12),
+        rgba(210, 153, 34, 0.25),
+        v.$warning
+      );
+    }
+  }
+
+  // ── Goals list ───────────────────────────────────────────────────────────────
+
+  &__goals {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-4;
+    width: 100%;
+  }
+}
+
+// ── Goal Card ────────────────────────────────────────────────────────────────
+
+.goal-card {
+  @include m.card;
+  width: 100%;
+  overflow: hidden;
+
+  &__header {
+    @include m.flex(row, space-between, center);
+    padding: 14px v.$space-4;
+    border-bottom: 1px solid v.$border;
+  }
+
+  &__name {
+    font-family: v.$font-body;
+    font-size: v.$font-size-lg;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+  }
+
+  &__progress {
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    font-weight: v.$fw-medium;
+    color: v.$text-muted;
+  }
+
+  &__tasks {
+    @include m.flex(column, flex-start, flex-start);
+  }
+}
+
+// ── Task Row ─────────────────────────────────────────────────────────────────
+
+.task-row {
+  @include m.flex(row, flex-start, center);
+  gap: v.$space-3;
+  padding: v.$space-3 v.$space-4;
+  width: 100%;
+  text-decoration: none;
+  transition: v.$transition;
+  border-bottom: 1px solid v.$border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  &__dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--completed {
+      background: v.$success;
+    }
+
+    &--in-progress {
+      background: v.$accent;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    &--not-started {
+      background: transparent;
+      border: 1.5px solid v.$text-dim;
+    }
+
+    &--overdue {
+      background: v.$danger;
+    }
+  }
+
+  &__name {
+    flex: 1;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+    @include m.truncate;
+  }
+
+  &__date {
+    flex-shrink: 0;
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    color: v.$text-dim;
+    white-space: nowrap;
+  }
+}

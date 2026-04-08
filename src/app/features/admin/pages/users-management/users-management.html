@@ -1,0 +1,41 @@
+<div class="users-mgmt">
+
+  <div class="users-mgmt__top">
+    <h1 class="users-mgmt__title">Users</h1>
+    <a class="admin-btn-primary" routerLink="/admin/invites">Invite User</a>
+  </div>
+
+  <div class="admin-table">
+    <div class="admin-table__header">
+      <span class="admin-table__col admin-table__col--user">User</span>
+      <span class="admin-table__col admin-table__col--role">Role</span>
+      <span class="admin-table__col admin-table__col--joined">Joined</span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="admin-table__empty">Loading…</div>
+    } @else {
+      @for (member of members(); track member.userId) {
+        <div class="admin-table__row">
+          <div class="admin-table__col admin-table__col--user">
+            <div class="user-avatar">{{ initials(member) }}</div>
+            <div class="user-info">
+              <span class="user-info__name">{{ displayName(member) }}</span>
+              <span class="user-info__email">{{ member.email }}</span>
+            </div>
+          </div>
+          <span class="admin-table__col admin-table__col--role">
+            <span class="role-badge role-badge--{{ roleLabel(member.role).toLowerCase() }}">
+              {{ roleLabel(member.role) }}
+            </span>
+          </span>
+          <span class="admin-table__col admin-table__col--joined">{{ joinedDate(member) }}</span>
+        </div>
+      }
+      @if (members().length === 0) {
+        <div class="admin-table__empty">No users found.</div>
+      }
+    }
+  </div>
+
+</div>

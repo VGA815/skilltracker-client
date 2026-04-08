@@ -1,0 +1,466 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.emp-detail {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-5;
+  width: 100%;
+
+  // ── Breadcrumb ─────────────────────────────────────────────────────────────
+
+  &__breadcrumb {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-2;
+    font-family: v.$font-data;
+    font-size: 13px;
+    color: v.$text-dim;
+  }
+
+  &__breadcrumb-link {
+    color: v.$text-dim;
+    text-decoration: none;
+    transition: v.$transition;
+
+    &:hover { color: v.$text-muted; }
+  }
+
+  &__breadcrumb-sep { user-select: none; }
+
+  &__breadcrumb-current { color: v.$text-muted; }
+
+  // ── Top row ────────────────────────────────────────────────────────────────
+
+  &__top {
+    @include m.flex(row, space-between, flex-start);
+    width: 100%;
+    gap: v.$space-4;
+  }
+
+  &__title-area {
+    @include m.flex(column, flex-start, flex-start);
+    gap: 6px;
+  }
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__subtitle {
+    font-family: v.$font-data;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-2;
+  }
+
+  &__dot { color: v.$text-dim; }
+
+  &__actions {
+    @include m.flex(row, flex-end, center);
+    gap: v.$space-3;
+    flex-shrink: 0;
+  }
+
+  // ── Goals ──────────────────────────────────────────────────────────────────
+
+  &__goals {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-4;
+    width: 100%;
+  }
+}
+
+// ── Plan Tabs ─────────────────────────────────────────────────────────────────
+
+.emp-plan-tabs {
+  @include m.flex(row, flex-start, center);
+  gap: v.$space-2;
+  flex-wrap: wrap;
+  border-bottom: 1px solid v.$border;
+  padding-bottom: v.$space-3;
+
+  &__tab {
+    padding: 6px v.$space-3;
+    background: transparent;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    color: v.$text-muted;
+    cursor: pointer;
+    transition: v.$transition;
+
+    &:hover { border-color: v.$accent; color: v.$accent; }
+
+    &--active {
+      background: v.$accent;
+      border-color: v.$accent;
+      color: #fff;
+    }
+  }
+
+  &__new {
+    padding: 6px v.$space-3;
+    background: transparent;
+    border: 1px dashed v.$border;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    color: v.$text-dim;
+    cursor: pointer;
+    transition: v.$transition;
+
+    &:hover { border-color: v.$accent; color: v.$accent; }
+  }
+}
+
+// ── No Plan / Empty State ─────────────────────────────────────────────────────
+
+.emp-detail {
+  &__no-plan,
+  &__empty-state {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-3;
+    padding: v.$space-6 0;
+  }
+
+  &__empty-text {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+    margin: 0;
+  }
+}
+
+// ── Inline Form Panel ─────────────────────────────────────────────────────────
+
+.emp-form-panel {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-4;
+  width: 100%;
+  background: v.$bg2;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  padding: v.$space-5;
+  box-sizing: border-box;
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-lg;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__error {
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    color: v.$danger;
+    background: rgba(248, 81, 73, 0.08);
+    border: 1px solid rgba(248, 81, 73, 0.25);
+    border-radius: 4px;
+    padding: v.$space-2 v.$space-3;
+    width: 100%;
+    box-sizing: border-box;
+
+    &--sm {
+      padding: v.$space-1 v.$space-2;
+    }
+  }
+}
+
+.emp-form-row {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-1;
+  width: 100%;
+}
+
+.emp-form-2col {
+  @include m.flex(row, flex-start, flex-start);
+  gap: v.$space-4;
+  width: 100%;
+
+  .emp-form-row { flex: 1; }
+}
+
+.emp-form-label {
+  font-family: v.$font-body;
+  font-size: v.$font-size-sm;
+  font-weight: v.$fw-medium;
+  color: v.$text-muted;
+}
+
+.emp-form-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px v.$space-3;
+  background: v.$bg3;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  color: v.$text;
+  outline: none;
+  transition: v.$transition;
+
+  &::placeholder { color: v.$text-dim; }
+
+  &:focus { border-color: v.$accent; }
+
+  // date input color fix
+  &[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+    cursor: pointer;
+  }
+}
+
+.emp-form-textarea {
+  resize: vertical;
+  min-height: 72px;
+
+  &--sm { min-height: 48px; }
+}
+
+.emp-form-actions {
+  @include m.flex(row, flex-end, center);
+  gap: v.$space-3;
+  width: 100%;
+
+  &--sm {
+    gap: v.$space-2;
+  }
+}
+
+// ── Goal Card Task Form / Edit ────────────────────────────────────────────────
+
+.mgr-goal-card {
+  &__task-form {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-3;
+    padding: v.$space-4;
+    border-top: 1px solid v.$border;
+    background: v.$bg3;
+  }
+}
+
+.mgr-task-edit {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-3;
+  padding: v.$space-3 v.$space-4;
+  border-bottom: 1px solid v.$border;
+  background: v.$bg3;
+}
+
+// ── Buttons ───────────────────────────────────────────────────────────────────
+
+.btn-ghost {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: transparent;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: v.$text;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover { background: v.$bg3; }
+}
+
+.btn-primary {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: v.$accent;
+  border: none;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: #fff;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover { filter: brightness(1.1); }
+}
+
+.btn-activate {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: transparent;
+  border: 1px solid v.$success;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: v.$success;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover:not(:disabled) { background: rgba(63, 185, 80, 0.1); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn--sm {
+  height: 28px;
+  padding: 0 v.$space-3;
+  font-size: v.$font-size-sm;
+}
+
+// ── Goal Card ─────────────────────────────────────────────────────────────────
+
+.mgr-goal-card {
+  @include m.card;
+  width: 100%;
+  overflow: hidden;
+
+  &__header {
+    @include m.flex(row, space-between, center);
+    padding: 14px v.$space-4;
+    border-bottom: 1px solid v.$border;
+  }
+
+  &__header-left {
+    @include m.flex(column, flex-start, flex-start);
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__header-right {
+    @include m.flex(row, flex-end, center);
+    gap: v.$space-3;
+    flex-shrink: 0;
+  }
+
+  &__edit-btn {
+    background: none;
+    border: 1px solid v.$border;
+    border-radius: 4px;
+    padding: 2px v.$space-2;
+    font-family: v.$font-body;
+    font-size: v.$font-size-xs;
+    color: v.$text-muted;
+    cursor: pointer;
+    transition: v.$transition;
+
+    &:hover { border-color: v.$accent; color: v.$accent; }
+  }
+
+  &__skill {
+    font-family: v.$font-data;
+    font-size: v.$font-size-xs;
+    color: v.$text-dim;
+  }
+
+  &__name {
+    font-family: v.$font-body;
+    font-size: v.$font-size-lg;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+  }
+
+  &__count {
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    color: v.$text-muted;
+  }
+
+  &__tasks {
+    @include m.flex(column, flex-start, flex-start);
+  }
+
+  &__footer {
+    padding: v.$space-3 v.$space-4;
+    border-top: 1px solid v.$border;
+  }
+
+  &__add-task {
+    background: none;
+    border: none;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$accent;
+    cursor: pointer;
+    padding: 0;
+    transition: v.$transition;
+
+    &:hover { opacity: 0.8; }
+  }
+}
+
+// ── Manager Task Row ──────────────────────────────────────────────────────────
+
+.mgr-task-row {
+  @include m.flex(row, flex-start, center);
+  gap: v.$space-3;
+  padding: v.$space-3 v.$space-4;
+  border-bottom: 1px solid v.$border;
+
+  &:last-child { border-bottom: none; }
+
+  &__edit {
+    flex-shrink: 0;
+    background: none;
+    border: 1px solid v.$border;
+    border-radius: 4px;
+    padding: 2px v.$space-2;
+    font-family: v.$font-body;
+    font-size: v.$font-size-xs;
+    color: v.$text-dim;
+    cursor: pointer;
+    transition: v.$transition;
+    opacity: 0;
+
+    &:hover { border-color: v.$accent; color: v.$accent; opacity: 1; }
+  }
+
+  &:hover &__edit { opacity: 1; }
+
+  &__dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--completed   { background: v.$success; }
+    &--in-progress { background: v.$accent; animation: pulse 2s ease-in-out infinite; }
+    &--not-started { background: transparent; border: 1.5px solid v.$text-dim; }
+    &--overdue     { background: v.$danger; }
+  }
+
+  &__name {
+    flex: 1;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+    @include m.truncate;
+  }
+
+  &__badge {
+    flex-shrink: 0;
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    font-weight: v.$fw-medium;
+    padding: 2px v.$space-2;
+    border-radius: 4px;
+
+    &--completed {
+      @include m.status-badge(rgba(63,185,80,0.12), rgba(63,185,80,0.25), v.$success);
+    }
+    &--in-progress {
+      @include m.status-badge(rgba(47,129,247,0.12), rgba(47,129,247,0.30), v.$accent);
+    }
+    &--not-started {
+      @include m.status-badge(rgba(125,133,144,0.12), rgba(125,133,144,0.25), v.$text-muted);
+    }
+    &--overdue {
+      @include m.status-badge(rgba(248,81,73,0.12), rgba(248,81,73,0.25), v.$danger);
+    }
+  }
+}

@@ -1,0 +1,92 @@
+<div class="auth-card">
+  <div class="auth-card__header">
+    <span class="auth-card__logo">SkillTracker</span>
+    <span class="auth-card__subtitle">Create your account</span>
+  </div>
+
+  @if (error()) {
+    <div class="auth-error">{{ error() }}</div>
+  }
+
+  <form class="auth-form" (ngSubmit)="onSubmit()">
+    <div class="auth-form__row">
+      <div class="auth-field">
+        <label class="auth-field__label" for="firstName">First Name</label>
+        <input
+          class="auth-field__input"
+          id="firstName"
+          type="text"
+          placeholder="John"
+          autocomplete="given-name"
+          [(ngModel)]="firstName"
+          name="firstName"
+          required
+        />
+      </div>
+
+      <div class="auth-field">
+        <label class="auth-field__label" for="lastName">Last Name</label>
+        <input
+          class="auth-field__input"
+          id="lastName"
+          type="text"
+          placeholder="Doe"
+          autocomplete="family-name"
+          [(ngModel)]="lastName"
+          name="lastName"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="email">Email</label>
+      <input
+        class="auth-field__input"
+        id="email"
+        type="email"
+        placeholder="name@company.com"
+        autocomplete="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+      />
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="password">Password</label>
+      <input
+        class="auth-field__input"
+        id="password"
+        type="password"
+        placeholder="••••••••"
+        autocomplete="new-password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="inviteCode">Invite Code</label>
+      <input
+        class="auth-field__input"
+        id="inviteCode"
+        type="text"
+        placeholder="Enter invite token"
+        [(ngModel)]="inviteCode"
+        name="inviteCode"
+        required
+      />
+    </div>
+
+    <button class="auth-btn" type="submit" [disabled]="isLoading()">
+      {{ isLoading() ? 'Creating account...' : 'Create Account' }}
+    </button>
+  </form>
+
+  <p class="auth-card__footer">
+    Already have an account?
+    <a class="auth-card__link" routerLink="/auth/login">Sign in</a>
+  </p>
+</div>

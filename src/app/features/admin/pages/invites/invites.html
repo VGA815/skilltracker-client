@@ -1,0 +1,40 @@
+<div class="invites-page">
+
+  <div class="invites-page__top">
+    <h1 class="invites-page__title">Invite Tokens</h1>
+    <button class="admin-btn-primary" (click)="generate()" [disabled]="isGenerating()">
+      {{ isGenerating() ? 'Generating…' : 'Generate Token' }}
+    </button>
+  </div>
+
+  @if (error()) {
+    <div class="auth-error">{{ error() }}</div>
+  }
+
+  @if (invites().length === 0) {
+    <div class="invites-page__empty">
+      No tokens generated yet. Click "Generate Token" to create an invite link.
+    </div>
+  } @else {
+    <div class="admin-table">
+      <div class="admin-table__header">
+        <span class="admin-table__col admin-table__col--token">Invite Link</span>
+        <span class="admin-table__col admin-table__col--date">Created</span>
+        <span class="admin-table__col admin-table__col--actions"></span>
+      </div>
+
+      @for (invite of invites(); track invite.id) {
+        <div class="admin-table__row">
+          <span class="admin-table__col admin-table__col--token">
+            <span class="token-string">{{ invite.link }}</span>
+          </span>
+          <span class="admin-table__col admin-table__col--date">{{ invite.createdAt }}</span>
+          <span class="admin-table__col admin-table__col--actions">
+            <button class="btn-ghost" (click)="copyLink(invite.link)">Copy</button>
+          </span>
+        </div>
+      }
+    </div>
+  }
+
+</div>

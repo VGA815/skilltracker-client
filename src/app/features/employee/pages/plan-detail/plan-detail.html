@@ -1,0 +1,45 @@
+<div class="plan-detail">
+
+  <nav class="plan-detail__breadcrumb">
+    <a class="plan-detail__breadcrumb-link" routerLink="/employee/dashboard">My Plans</a>
+    <span class="plan-detail__breadcrumb-sep">/</span>
+    <span class="plan-detail__breadcrumb-current">{{ plan()?.name }}</span>
+  </nav>
+
+  @if (isLoading()) {
+    <div class="plan-detail__loading">Loading plan…</div>
+  } @else if (!plan()) {
+    <div class="plan-detail__empty">Plan not found.</div>
+  } @else {
+    <header class="plan-detail__header">
+      <h1 class="plan-detail__title">{{ plan()!.name }}</h1>
+      <div class="plan-detail__meta">
+        <span class="plan-detail__due">Due {{ plan()!.dueDate }}</span>
+        <span class="plan-detail__status plan-detail__status--{{ plan()!.status.toLowerCase() }}">
+          {{ plan()!.status }}
+        </span>
+      </div>
+    </header>
+
+    <div class="plan-detail__goals">
+      @for (goal of plan()!.goals; track goal.id) {
+        <div class="goal-card">
+          <div class="goal-card__header">
+            <span class="goal-card__name">{{ goal.title }}</span>
+            <span class="goal-card__progress">{{ completedTasks(goal) }}/{{ goal.tasks.length }}</span>
+          </div>
+          <div class="goal-card__tasks">
+            @for (task of goal.tasks; track task.id) {
+              <a class="task-row" (click)="navigateToTask(task.id, goal.id)">
+                <span class="task-row__dot task-row__dot--{{ taskStatusClass(task.status) }}"></span>
+                <span class="task-row__name">{{ task.title }}</span>
+                <span class="task-row__date">{{ formatDate(task.dueDate) }}</span>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+</div>

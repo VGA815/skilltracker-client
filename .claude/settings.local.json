@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm --version)",
+      "Bash(npx @angular/cli@latest new skilltracker-client --directory . --routing true --style scss --skip-git --skip-tests false)",
+      "Bash(npm run:*)",
+      "Bash(npx ng:*)",
+      "Bash(printf '<div class=\"\"app-shell\"\">\\\\n  <app-sidebar />\\\\n  <main class=\"\"app-shell__content\"\">\\\\n    <router-outlet />\\\\n  </main>\\\\n</div>\\\\n')",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAkJxhTmf3ZGMZpg.woff2\" -o DMSans-Regular.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAkJxhTmf3ZGMZpg.woff2\" -o DMSans-Medium.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAkJxhTmf3ZGMZpg.woff2\" -o DMSans-SemiBold.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/dmsans/v15/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwAkJxhTmf3ZGMZpg.woff2\" -o DMSans-Bold.woff2)",
+      "Bash(npm install:*)",
+      "Bash(printf '<router-outlet />\\\\n')",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(Start-Sleep -Seconds 5)",
+      "Bash(Write-Output \"done\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4200)",
+      "Bash(tasklist)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:4200/onboarding)",
+      "Bash(npx tsc:*)"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<header class="topbar">
+  @if (title()) {
+    <span class="topbar__title">{{ title() }}</span>
+  }
+  <div class="topbar__right">
+    @if (username()) {
+      <div class="topbar__user">
+        <div class="topbar__avatar">{{ initials() }}</div>
+        <span class="topbar__username">{{ username() }}</span>
+      </div>
+    }
+  </div>
+</header>

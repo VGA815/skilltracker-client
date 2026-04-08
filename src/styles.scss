@@ -1,0 +1,42 @@
+// Order matters: typography first (fonts), then variables, then reset
+@use 'styles/typography';
+@use 'styles/variables' as v;
+@use 'styles/reset';
+@use 'styles/animations';
+@use 'styles/auth';
+
+// CSS Custom Properties (из CLAUDE.md)
+:root {
+  // Backgrounds
+  --bg:  #{v.$bg};
+  --bg2: #{v.$bg2};
+  --bg3: #{v.$bg3};
+
+  // Border
+  --border: #{v.$border};
+
+  // Text
+  --text:       #{v.$text};
+  --text-muted: #{v.$text-muted};
+  --text-dim:   #{v.$text-dim};
+
+  // Accent
+  --accent:      #{v.$accent};
+  --accent-glow: #{v.$accent-glow};
+
+  // Semantic
+  --success: #{v.$success};
+  --warning: #{v.$warning};
+  --danger:  #{v.$danger};
+  --purple:  #{v.$purple};
+
+  // Layout
+  --sidebar-width: #{v.$sidebar-width};
+  --topbar-height: #{v.$topbar-height};
+  --page-gutter:   #{v.$page-gutter};
+  --radius:        #{v.$radius};
+
+  // Fonts
+  --font-body: #{v.$font-body};
+  --font-data: #{v.$font-data};
+}

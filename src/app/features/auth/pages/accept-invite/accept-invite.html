@@ -1,0 +1,90 @@
+<div class="auth-card">
+  <div class="auth-card__header">
+    <span class="auth-card__logo">SkillTracker</span>
+    <span class="auth-card__subtitle">Set up your account</span>
+  </div>
+
+  <form class="auth-form" (ngSubmit)="onSubmit()">
+    @if (error()) {
+      <div class="auth-error">{{ error() }}</div>
+    }
+
+    <div class="auth-form__row">
+      <div class="auth-field">
+        <label class="auth-field__label" for="firstName">First Name</label>
+        <input
+          class="auth-field__input"
+          id="firstName"
+          type="text"
+          placeholder="John"
+          autocomplete="given-name"
+          [(ngModel)]="firstName"
+          name="firstName"
+          required
+        />
+      </div>
+      <div class="auth-field">
+        <label class="auth-field__label" for="lastName">Last Name</label>
+        <input
+          class="auth-field__input"
+          id="lastName"
+          type="text"
+          placeholder="Doe"
+          autocomplete="family-name"
+          [(ngModel)]="lastName"
+          name="lastName"
+        />
+      </div>
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="email">Email</label>
+      <input
+        class="auth-field__input"
+        id="email"
+        type="email"
+        placeholder="john@company.com"
+        autocomplete="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+      />
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="password">Password</label>
+      <input
+        class="auth-field__input"
+        id="password"
+        type="password"
+        placeholder="••••••••"
+        autocomplete="new-password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="inviteToken">Invite Token</label>
+      <input
+        class="auth-field__input auth-field__input--readonly"
+        id="inviteToken"
+        type="text"
+        [value]="inviteToken || 'Token from invite link'"
+        name="inviteToken"
+        readonly
+        tabindex="-1"
+      />
+    </div>
+
+    <button class="auth-btn" type="submit" [disabled]="isLoading()">
+      {{ isLoading() ? 'Setting up account…' : 'Accept Invite' }}
+    </button>
+  </form>
+
+  <p class="auth-card__footer">
+    Already have an account?
+    <a class="auth-card__link" routerLink="/auth/login">Sign in</a>
+  </p>
+</div>

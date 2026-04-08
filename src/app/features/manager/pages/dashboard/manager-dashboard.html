@@ -1,0 +1,83 @@
+<div class="mgr-dashboard">
+  <header class="mgr-dashboard__header">
+    <div>
+      <span class="mgr-dashboard__welcome">Welcome back,</span>
+      <h1 class="mgr-dashboard__username">{{ managerName() }}</h1>
+    </div>
+  </header>
+
+  <section class="mgr-dashboard__metrics">
+    @for (metric of metrics(); track metric.label) {
+      <div class="metric-card">
+        <span class="metric-card__label">{{ metric.label }}</span>
+        <span class="metric-card__value metric-card__value--{{ metric.colorClass }}">
+          {{ metric.value }}
+        </span>
+      </div>
+    }
+  </section>
+
+  <div class="mgr-dashboard__columns">
+
+    <!-- Team -->
+    <section class="mgr-dashboard__team">
+      <div class="mgr-dashboard__team-header">
+        <h2 class="mgr-dashboard__section-title">Recent Activity</h2>
+        <a class="mgr-dashboard__view-all" routerLink="/manager/employees">View all →</a>
+      </div>
+
+      @if (isLoading()) {
+        <div class="mgr-dashboard__loading">Loading…</div>
+      } @else {
+        @for (emp of recentEmployees(); track emp.id) {
+          <a class="emp-row" [routerLink]="['/manager/employees', emp.id]">
+            <div class="emp-row__avatar">{{ emp.initials }}</div>
+            <div class="emp-row__info">
+              <span class="emp-row__name">{{ emp.name }}</span>
+              <span class="emp-row__email">{{ emp.email }}</span>
+            </div>
+          </a>
+        }
+        @if (recentEmployees().length === 0) {
+          <div class="mgr-dashboard__empty">No employees yet.</div>
+        }
+      }
+    </section>
+
+    <!-- Invite -->
+    <section class="mgr-dashboard__invite">
+      <div class="mgr-dashboard__team-header">
+        <h2 class="mgr-dashboard__section-title">Invite Employees</h2>
+        <button
+          class="invite-btn"
+          (click)="generateInvite()"
+          [disabled]="isGenerating()"
+        >
+          {{ isGenerating() ? 'Generating…' : '+ Generate Link' }}
+        </button>
+      </div>
+
+      @if (invites().length === 0) {
+        <div class="invite-empty">
+          Generate an invite link and share it with a new employee.
+        </div>
+      } @else {
+        <div class="invite-list">
+          @for (invite of invites(); track invite.tokenId) {
+            <div class="invite-row">
+              <span class="invite-row__link">{{ invite.link }}</span>
+              <button
+                class="invite-row__copy"
+                [class.invite-row__copy--copied]="copiedId() === invite.tokenId"
+                (click)="copyLink(invite)"
+              >
+                {{ copiedId() === invite.tokenId ? 'Copied!' : 'Copy' }}
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+  </div>
+</div>

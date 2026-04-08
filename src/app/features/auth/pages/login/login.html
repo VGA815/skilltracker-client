@@ -1,0 +1,49 @@
+<div class="auth-card">
+  <div class="auth-card__header">
+    <span class="auth-card__logo">SkillTracker</span>
+    <span class="auth-card__subtitle">Sign in to your account</span>
+  </div>
+
+  @if (error()) {
+    <div class="auth-error">{{ error() }}</div>
+  }
+
+  <form class="auth-form" (ngSubmit)="onSubmit()">
+    <div class="auth-field">
+      <label class="auth-field__label" for="email">Email</label>
+      <input
+        class="auth-field__input"
+        id="email"
+        type="email"
+        placeholder="name@company.com"
+        autocomplete="email"
+        [(ngModel)]="email"
+        name="email"
+        required
+      />
+    </div>
+
+    <div class="auth-field">
+      <label class="auth-field__label" for="password">Password</label>
+      <input
+        class="auth-field__input"
+        id="password"
+        type="password"
+        placeholder="••••••••"
+        autocomplete="current-password"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+    </div>
+
+    <button class="auth-btn" type="submit" [disabled]="isLoading()">
+      {{ isLoading() ? 'Signing in...' : 'Sign In' }}
+    </button>
+  </form>
+
+  <p class="auth-card__footer">
+    Don't have an account?
+    <a class="auth-card__link" routerLink="/auth/register">Register</a>
+  </p>
+</div>

@@ -1,0 +1,79 @@
+<div class="onboarding">
+  <div class="onboarding__card">
+
+    <div class="onboarding__header">
+      <span class="onboarding__logo">SkillTracker</span>
+      <span class="onboarding__subtitle">Get started by creating or joining an organization</span>
+    </div>
+
+    <!-- Option 1: Create -->
+    <div class="onboarding__option">
+      <span class="onboarding__option-label">OPTION 1</span>
+      <h2 class="onboarding__option-title">Create a new organization</h2>
+      <p class="onboarding__option-desc">Start fresh — set up your company and invite team members.</p>
+
+      @if (createError()) {
+        <div class="onboarding__error">{{ createError() }}</div>
+      }
+
+      <div class="onboarding__field">
+        <label class="onboarding__field-label" for="orgName">Organization Name</label>
+        <input
+          class="onboarding__input"
+          id="orgName"
+          type="text"
+          placeholder="e.g. ПАО «Ростелеком»"
+          [(ngModel)]="orgName"
+          name="orgName"
+        />
+      </div>
+
+      <button
+        class="onboarding__btn onboarding__btn--primary"
+        (click)="onCreate()"
+        [disabled]="isCreating() || !orgName.trim()"
+      >
+        {{ isCreating() ? 'Creating…' : 'Create Organization' }}
+      </button>
+    </div>
+
+    <!-- Divider -->
+    <div class="onboarding__divider">
+      <div class="onboarding__divider-line"></div>
+      <span class="onboarding__divider-text">or</span>
+      <div class="onboarding__divider-line"></div>
+    </div>
+
+    <!-- Option 2: Join -->
+    <div class="onboarding__option">
+      <span class="onboarding__option-label">OPTION 2</span>
+      <h2 class="onboarding__option-title">Join an existing organization</h2>
+      <p class="onboarding__option-desc">Enter the invite token you received from your manager or admin.</p>
+
+      @if (joinError()) {
+        <div class="onboarding__error onboarding__error--info">{{ joinError() }}</div>
+      }
+
+      <div class="onboarding__field">
+        <label class="onboarding__field-label" for="inviteToken">Invite Token</label>
+        <input
+          class="onboarding__input onboarding__input--mono"
+          id="inviteToken"
+          type="text"
+          placeholder="sk_inv_a3f8c91b..."
+          [(ngModel)]="inviteToken"
+          name="inviteToken"
+        />
+      </div>
+
+      <button
+        class="onboarding__btn onboarding__btn--ghost"
+        (click)="onJoin()"
+        [disabled]="isJoining() || !inviteToken.trim()"
+      >
+        {{ isJoining() ? 'Joining…' : 'Join Organization' }}
+      </button>
+    </div>
+
+  </div>
+</div>

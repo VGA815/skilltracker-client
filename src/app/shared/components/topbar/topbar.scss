@@ -1,0 +1,54 @@
+@use '../../../../styles/variables' as v;
+@use '../../../../styles/mixins' as m;
+
+.topbar {
+  @include m.flex(row, space-between, center);
+  position: sticky;
+  top: 0;
+  height: var(--topbar-height);
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid v.$border;
+  padding: 0 var(--page-gutter);
+  z-index: 10;
+  flex-shrink: 0;
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-lg;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+  }
+
+  &__right {
+    @include m.flex(row, flex-end, center);
+    gap: v.$space-3;
+    margin-left: auto;
+  }
+
+  &__user {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-2;
+  }
+
+  &__avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: v.$accent;
+    color: #fff;
+    font-size: v.$font-size-xs;
+    font-weight: v.$fw-semibold;
+    font-family: v.$font-body;
+    @include m.flex(row, center, center);
+    flex-shrink: 0;
+  }
+
+  &__username {
+    font-family: v.$font-body;
+    font-size: v.$font-size-sm;
+    font-weight: v.$fw-medium;
+    color: v.$text;
+  }
+}

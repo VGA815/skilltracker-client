@@ -1,0 +1,43 @@
+<div class="dashboard">
+  <header class="dashboard__header">
+    <div class="dashboard__title-area">
+      <span class="dashboard__welcome">Welcome back,</span>
+      <h1 class="dashboard__username">{{ userName() }}</h1>
+    </div>
+  </header>
+
+  <section class="dashboard__metrics">
+    @for (metric of metrics(); track metric.label) {
+      <div class="metric-card">
+        <span class="metric-card__label">{{ metric.label }}</span>
+        <span class="metric-card__value metric-card__value--{{ metric.colorClass }}">
+          {{ metric.value }}
+        </span>
+      </div>
+    }
+  </section>
+
+  <section class="dashboard__plans">
+    <h2 class="dashboard__plans-title">My Development Plans</h2>
+
+    @if (isLoading()) {
+      <div class="dashboard__loading">Loading plans…</div>
+    } @else if (plans().length === 0) {
+      <div class="dashboard__empty">No development plans assigned yet.</div>
+    } @else {
+      @for (plan of plans(); track plan.id) {
+        <a class="plan-row" [routerLink]="['/employee/plans', plan.id]">
+          <div class="plan-row__left">
+            <span class="plan-row__name">{{ plan.name }}</span>
+            <span class="plan-row__status plan-row__status--{{ plan.status.toLowerCase() }}">
+              {{ plan.status }}
+            </span>
+          </div>
+          <div class="plan-row__right">
+            <span class="plan-row__date">{{ plan.dueDate }}</span>
+          </div>
+        </a>
+      }
+    }
+  </section>
+</div>

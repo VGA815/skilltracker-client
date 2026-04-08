@@ -1,0 +1,105 @@
+<div class="task-detail">
+
+  @if (isLoading()) {
+    <div class="task-detail__loading">Loading task…</div>
+  } @else if (!task()) {
+    <div class="task-detail__empty">Task not found.</div>
+  } @else {
+
+    <nav class="task-detail__breadcrumb">
+      <a class="task-detail__breadcrumb-link" routerLink="/employee/dashboard">My Plans</a>
+      <span class="task-detail__breadcrumb-sep">/</span>
+      <a class="task-detail__breadcrumb-link" [routerLink]="['/employee/plans', task()!.planId]">{{ task()!.planName }}</a>
+      <span class="task-detail__breadcrumb-sep">/</span>
+      <span class="task-detail__breadcrumb-current">{{ task()!.name }}</span>
+    </nav>
+
+    <header class="task-detail__header">
+      <div class="task-detail__title-row">
+        <h1 class="task-detail__title">{{ task()!.name }}</h1>
+        <span class="task-detail__status-badge">{{ statusLabel(task()!.status) }}</span>
+      </div>
+
+      <div class="task-detail__actions">
+        @if (task()!.status === 'NotStarted' || task()!.status === 'Overdue') {
+          <button class="btn-primary" (click)="start()" [disabled]="isActioning()">
+            {{ isActioning() ? 'Starting…' : 'Start Task' }}
+          </button>
+        }
+        @if (task()!.status === 'InProgress') {
+          <button class="btn-primary" (click)="complete()" [disabled]="isActioning()">
+            {{ isActioning() ? 'Completing…' : 'Mark Complete' }}
+          </button>
+        }
+      </div>
+    </header>
+
+    <div class="task-detail__body">
+
+      <!-- Main column -->
+      <div class="task-detail__main">
+
+        <section class="detail-card">
+          <span class="detail-card__label">Description</span>
+          <p class="detail-card__text">{{ task()!.description || 'No description provided.' }}</p>
+        </section>
+
+        <section class="task-detail__comments">
+          <span class="task-detail__section-label">Comments</span>
+
+          <div class="comments-list">
+            @for (comment of comments(); track comment.id) {
+              <div class="comment">
+                <div class="comment__avatar">{{ comment.initials }}</div>
+                <div class="comment__content">
+                  <div class="comment__meta">
+                    <span class="comment__author">{{ comment.author }}</span>
+                    <span class="comment__time">{{ comment.time }}</span>
+                  </div>
+                  <p class="comment__text">{{ comment.text }}</p>
+                </div>
+              </div>
+            }
+            @if (comments().length === 0) {
+              <p class="comments-list__empty">No comments yet.</p>
+            }
+          </div>
+
+          <div class="comment-input">
+            <div class="comment-input__avatar">ME</div>
+            <input
+              class="comment-input__field"
+              type="text"
+              placeholder="Add a comment..."
+              [(ngModel)]="commentText"
+              (keydown.enter)="addComment()"
+            />
+            <button class="comment-input__send" (click)="addComment()">Send</button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Meta sidebar -->
+      <aside class="task-detail__meta">
+        <div class="meta-card">
+          <div class="meta-row">
+            <span class="meta-row__label">Status</span>
+            <span class="meta-row__value">{{ statusLabel(task()!.status) }}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-row__label">Due Date</span>
+            <span class="meta-row__value">{{ task()!.dueDate }}</span>
+          </div>
+          <div class="meta-row meta-row--last">
+            <span class="meta-row__label">Plan</span>
+            <span class="meta-row__value">{{ task()!.planName }}</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+  }
+
+</div>

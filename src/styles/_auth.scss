@@ -1,0 +1,160 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+// ── Auth Card ─────────────────────────────────────────────────────────────────
+
+.auth-card {
+  @include m.flex(column, flex-start, stretch);
+  gap: 24px;
+  width: 420px;
+  background: v.$bg2;
+  border: 1px solid v.$border;
+  border-radius: 8px;
+  padding: 40px;
+
+  &__header {
+    @include m.flex(column, flex-start, center);
+    gap: v.$space-2;
+    text-align: center;
+  }
+
+  &__logo {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    letter-spacing: -0.3px;
+  }
+
+  &__subtitle {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+  }
+
+  &__footer {
+    font-family: v.$font-body;
+    font-size: 13px;
+    color: v.$text-muted;
+    text-align: center;
+    margin: 0;
+  }
+
+  &__link {
+    color: v.$accent;
+    text-decoration: none;
+    transition: v.$transition;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+}
+
+// ── Auth Form ─────────────────────────────────────────────────────────────────
+
+.auth-form {
+  @include m.flex(column, flex-start, stretch);
+  gap: v.$space-4;
+
+  &__row {
+    display: flex;
+    gap: 12px;
+
+    > .auth-field {
+      flex: 1;
+    }
+  }
+}
+
+// ── Auth Error ───────────────────────────────────────────────────────────────
+
+.auth-error {
+  padding: 10px 12px;
+  background: rgba(v.$danger, 0.1);
+  border: 1px solid rgba(v.$danger, 0.25);
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: 13px;
+  color: v.$danger;
+}
+
+// ── Auth Field ────────────────────────────────────────────────────────────────
+
+.auth-field {
+  @include m.flex(column, flex-start, flex-start);
+  gap: 6px;
+
+  &__label {
+    font-family: v.$font-body;
+    font-size: 13px;
+    font-weight: v.$fw-medium;
+    color: v.$text-muted;
+  }
+
+  &__input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    background: v.$bg3;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+    transition: v.$transition;
+    box-sizing: border-box;
+
+    &::placeholder {
+      color: v.$text-dim;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: v.$accent;
+      box-shadow: 0 0 0 3px v.$accent-glow;
+    }
+
+    &--readonly {
+      color: v.$text-dim;
+      cursor: default;
+
+      &:focus {
+        border-color: v.$border;
+        box-shadow: none;
+      }
+    }
+  }
+}
+
+// ── Auth Button ───────────────────────────────────────────────────────────────
+
+.auth-btn {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  background: v.$accent;
+  border: none;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: #fff;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover {
+    filter: brightness(1.1);
+  }
+
+  &:active {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: none;
+  }
+}

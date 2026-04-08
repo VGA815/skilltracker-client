@@ -1,0 +1,40 @@
+<div class="employees-list">
+  <div class="employees-list__top">
+    <h1 class="employees-list__title">My Team</h1>
+    <input
+      class="employees-list__search"
+      type="text"
+      placeholder="Search employees..."
+      [ngModel]="searchQuery()"
+      (ngModelChange)="searchQuery.set($event)"
+    />
+  </div>
+
+  <div class="emp-table">
+    <div class="emp-table__header">
+      <span class="emp-table__col emp-table__col--employee">Employee</span>
+      <span class="emp-table__col emp-table__col--activity">Position</span>
+    </div>
+
+    @if (isLoading()) {
+      <div class="emp-table__empty">Loading…</div>
+    } @else {
+      @for (emp of employees(); track emp.userId) {
+        <a class="emp-table__row" [routerLink]="['/manager/employees', emp.userId]">
+          <div class="emp-table__col emp-table__col--employee">
+            <div class="emp-avatar">{{ initials(emp) }}</div>
+            <div class="emp-info">
+              <span class="emp-info__name">{{ displayName(emp) }}</span>
+              <span class="emp-info__email">{{ emp.email }}</span>
+            </div>
+          </div>
+          <span class="emp-table__col emp-table__col--activity">{{ emp.position || '—' }}</span>
+        </a>
+      }
+
+      @if (employees().length === 0) {
+        <div class="emp-table__empty">No employees found</div>
+      }
+    }
+  </div>
+</div>

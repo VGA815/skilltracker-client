@@ -1,0 +1,9 @@
+@use '../../../styles/variables' as v;
+@use '../../../styles/mixins' as m;
+
+.auth-layout {
+  @include m.flex-center;
+  min-height: 100vh;
+  background: v.$bg;
+  padding: v.$space-6;
+}

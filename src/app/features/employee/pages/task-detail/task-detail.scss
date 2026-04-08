@@ -1,0 +1,321 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.task-detail {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-5;
+  width: 100%;
+
+  // ── Breadcrumb ───────────────────────────────────────────────────────────────
+
+  &__breadcrumb {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-2;
+    font-family: v.$font-data;
+    font-size: 13px;
+    color: v.$text-dim;
+  }
+
+  &__breadcrumb-link {
+    color: v.$text-dim;
+    text-decoration: none;
+    transition: v.$transition;
+
+    &:hover { color: v.$text-muted; }
+  }
+
+  &__breadcrumb-sep {
+    color: v.$text-dim;
+    user-select: none;
+  }
+
+  &__breadcrumb-current {
+    color: v.$text-muted;
+    @include m.truncate;
+    max-width: 320px;
+  }
+
+  // ── Header ───────────────────────────────────────────────────────────────────
+
+  &__header {
+    width: 100%;
+  }
+
+  &__title-row {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-3;
+    flex-wrap: wrap;
+  }
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: 20px;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__actions {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-3;
+    margin-top: v.$space-3;
+  }
+
+  &__status-badge {
+    @include m.status-badge(
+      rgba(47, 129, 247, 0.12),
+      rgba(47, 129, 247, 0.30),
+      v.$accent
+    );
+  }
+
+  // ── Body (two-column) ────────────────────────────────────────────────────────
+
+  &__body {
+    @include m.flex(row, flex-start, flex-start);
+    gap: v.$space-5;
+    width: 100%;
+  }
+
+  &__main {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-4;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__meta {
+    flex-shrink: 0;
+    width: 280px;
+  }
+
+  // ── Comments section ─────────────────────────────────────────────────────────
+
+  &__comments {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-3;
+    width: 100%;
+  }
+
+  &__section-label {
+    @include m.label;
+  }
+}
+
+// ── Action Buttons ────────────────────────────────────────────────────────────
+
+.btn-primary {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: v.$accent;
+  border: none;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: #fff;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover:not(:disabled) { filter: brightness(1.1); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-ghost {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: transparent;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: v.$text;
+  cursor: pointer;
+  transition: v.$transition;
+
+  &:hover { background: v.$bg3; }
+}
+
+// ── Detail Card (description) ─────────────────────────────────────────────────
+
+.detail-card {
+  @include m.card;
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-3;
+  padding: v.$space-4;
+  width: 100%;
+
+  &__label {
+    @include m.label;
+  }
+
+  &__text {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+    line-height: 1.6;
+    margin: 0;
+  }
+}
+
+// ── Comments List ─────────────────────────────────────────────────────────────
+
+.comments-list {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-4;
+  width: 100%;
+}
+
+.comment {
+  @include m.flex(row, flex-start, flex-start);
+  gap: v.$space-3;
+
+  &__avatar {
+    @include m.flex-center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: v.$bg3;
+    border: 1px solid v.$border;
+    font-family: v.$font-data;
+    font-size: v.$font-size-xs;
+    font-weight: v.$fw-semibold;
+    color: v.$text-muted;
+    text-transform: uppercase;
+  }
+
+  &__content {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-1;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__meta {
+    @include m.flex(row, flex-start, center);
+    gap: v.$space-3;
+  }
+
+  &__author {
+    font-family: v.$font-body;
+    font-size: 13px;
+    font-weight: v.$fw-medium;
+    color: v.$text;
+  }
+
+  &__time {
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    color: v.$text-dim;
+  }
+
+  &__text {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+    line-height: 1.5;
+    margin: 0;
+  }
+}
+
+// ── Comment Input ─────────────────────────────────────────────────────────────
+
+.comment-input {
+  @include m.flex(row, flex-start, center);
+  gap: v.$space-3;
+  width: 100%;
+
+  &__avatar {
+    @include m.flex-center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: v.$bg3;
+    border: 1px solid v.$border;
+    font-family: v.$font-data;
+    font-size: v.$font-size-xs;
+    font-weight: v.$fw-semibold;
+    color: v.$text-muted;
+    text-transform: uppercase;
+  }
+
+  &__field {
+    flex: 1;
+    height: 40px;
+    padding: 0 v.$space-3;
+    background: v.$bg3;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+    transition: v.$transition;
+
+    &::placeholder {
+      color: v.$text-dim;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: v.$accent;
+    }
+  }
+
+  &__send {
+    flex-shrink: 0;
+    height: 40px;
+    padding: 0 v.$space-4;
+    background: v.$accent;
+    border: none;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    font-weight: v.$fw-medium;
+    color: #fff;
+    cursor: pointer;
+    transition: v.$transition;
+
+    &:hover {
+      filter: brightness(1.1);
+    }
+
+    &:active {
+      filter: brightness(0.95);
+    }
+  }
+}
+
+// ── Meta Card ─────────────────────────────────────────────────────────────────
+
+.meta-card {
+  @include m.card;
+  @include m.flex(column, flex-start, flex-start);
+  padding: v.$space-4;
+  width: 100%;
+  gap: 0;
+}
+
+.meta-row {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-1;
+  padding: v.$space-3 0;
+  border-bottom: 1px solid v.$border;
+  width: 100%;
+
+  &--last {
+    border-bottom: none;
+  }
+
+  &__label {
+    @include m.label;
+  }
+
+  &__value {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+  }
+}

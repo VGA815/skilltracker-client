@@ -1,0 +1,145 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.employees-list {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-5;
+  width: 100%;
+
+  &__top {
+    @include m.flex(row, space-between, center);
+    width: 100%;
+  }
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__search {
+    width: 220px;
+    height: 36px;
+    padding: 0 v.$space-3;
+    background: v.$bg3;
+    border: 1px solid v.$border;
+    border-radius: v.$radius;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text;
+    transition: v.$transition;
+
+    &::placeholder { color: v.$text-dim; }
+
+    &:focus {
+      outline: none;
+      border-color: v.$accent;
+    }
+  }
+}
+
+// ── Table ─────────────────────────────────────────────────────────────────────
+
+.emp-table {
+  @include m.flex(column, flex-start, flex-start);
+  width: 100%;
+  gap: v.$space-2;
+
+  &__header {
+    @include m.flex(row, flex-start, center);
+    padding: 0 v.$space-4;
+    width: 100%;
+  }
+
+  &__col {
+    font-family: v.$font-data;
+    font-size: v.$font-size-xs;
+    font-weight: v.$fw-semibold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: v.$text-dim;
+
+    &--employee { flex: 1; }
+    &--num      { width: 120px; text-align: center; }
+    &--activity { width: 140px; text-align: right; }
+  }
+
+  &__row {
+    @include m.card;
+    @include m.flex(row, flex-start, center);
+    padding: 14px v.$space-4;
+    width: 100%;
+    text-decoration: none;
+    transition: v.$transition;
+    cursor: pointer;
+
+    &:hover { border-color: v.$accent; }
+
+    .emp-table__col--num {
+      font-family: v.$font-data;
+      font-size: v.$font-size-md;
+      color: v.$text;
+      text-align: center;
+      font-weight: v.$fw-regular;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .emp-table__col--activity {
+      font-family: v.$font-data;
+      font-size: v.$font-size-sm;
+      color: v.$text-dim;
+      text-align: right;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+  }
+
+  &__empty {
+    padding: v.$space-7;
+    text-align: center;
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-dim;
+    width: 100%;
+  }
+}
+
+// ── Employee Avatar & Info ────────────────────────────────────────────────────
+
+.emp-avatar {
+  @include m.flex-center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: v.$accent;
+  font-family: v.$font-data;
+  font-size: v.$font-size-xs;
+  font-weight: v.$fw-bold;
+  color: #fff;
+  margin-right: v.$space-3;
+}
+
+.emp-info {
+  @include m.flex(column, flex-start, flex-start);
+  gap: 2px;
+  min-width: 0;
+
+  &__name {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    font-weight: v.$fw-medium;
+    color: v.$text;
+    @include m.truncate;
+  }
+
+  &__email {
+    font-family: v.$font-data;
+    font-size: v.$font-size-sm;
+    color: v.$text-dim;
+    @include m.truncate;
+  }
+}

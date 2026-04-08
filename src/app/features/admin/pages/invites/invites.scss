@@ -1,0 +1,153 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.invites-page {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-5;
+  width: 100%;
+
+  &__top {
+    @include m.flex(row, space-between, center);
+    width: 100%;
+  }
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+}
+
+// ── Shared Admin Button ───────────────────────────────────────────────────────
+
+.admin-btn-primary {
+  height: 36px;
+  padding: 0 v.$space-4;
+  background: v.$accent;
+  border: none;
+  border-radius: v.$radius;
+  font-family: v.$font-body;
+  font-size: v.$font-size-md;
+  font-weight: v.$fw-medium;
+  color: #fff;
+  cursor: pointer;
+  transition: v.$transition;
+  white-space: nowrap;
+
+  &:hover { filter: brightness(1.1); }
+}
+
+// ── Admin Table ───────────────────────────────────────────────────────────────
+
+.admin-table {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-2;
+  width: 100%;
+  overflow-x: auto;
+
+  &__header,
+  &__row {
+    min-width: 620px;
+  }
+
+  &__header {
+    @include m.flex(row, flex-start, center);
+    padding: 0 v.$space-4;
+    width: 100%;
+  }
+
+  &__col {
+    font-family: v.$font-data;
+    font-size: v.$font-size-xs;
+    font-weight: v.$fw-semibold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: v.$text-dim;
+
+    &--token  { flex: 1; min-width: 160px; }
+    &--role   { width: 120px; flex-shrink: 0; }
+    &--status { width: 110px; flex-shrink: 0; }
+    &--date   { width: 130px; flex-shrink: 0; text-align: right; }
+  }
+
+  &__row {
+    @include m.card;
+    @include m.flex(row, flex-start, center);
+    padding: 14px v.$space-4;
+    width: 100%;
+
+    .admin-table__col {
+      font-family: v.$font-data;
+      font-size: v.$font-size-md;
+      color: v.$text-muted;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: v.$fw-regular;
+
+      &--date { text-align: right; }
+    }
+  }
+}
+
+// ── Token String ──────────────────────────────────────────────────────────────
+
+.token-string {
+  font-family: v.$font-data;
+  font-size: 13px;
+  color: v.$text-muted;
+  @include m.truncate;
+}
+
+// ── Role Badges ───────────────────────────────────────────────────────────────
+
+.role-badge {
+  @include m.status-badge(transparent, transparent, v.$text-muted);
+
+  &--employee {
+    @include m.status-badge(
+      rgba(63, 185, 80, 0.12),
+      rgba(63, 185, 80, 0.25),
+      v.$success
+    );
+  }
+
+  &--manager {
+    @include m.status-badge(
+      rgba(47, 129, 247, 0.12),
+      rgba(47, 129, 247, 0.30),
+      v.$accent
+    );
+  }
+}
+
+// ── Status Badges ─────────────────────────────────────────────────────────────
+
+.status-badge {
+  @include m.status-badge(transparent, transparent, v.$text-muted);
+
+  &--active {
+    @include m.status-badge(
+      rgba(63, 185, 80, 0.12),
+      rgba(63, 185, 80, 0.25),
+      v.$success
+    );
+  }
+
+  &--used {
+    @include m.status-badge(
+      rgba(125, 133, 144, 0.10),
+      rgba(125, 133, 144, 0.20),
+      v.$text-dim
+    );
+  }
+
+  &--expired {
+    @include m.status-badge(
+      rgba(248, 81, 73, 0.12),
+      rgba(248, 81, 73, 0.25),
+      v.$danger
+    );
+  }
+}

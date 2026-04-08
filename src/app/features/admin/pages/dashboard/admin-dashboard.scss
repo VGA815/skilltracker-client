@@ -1,0 +1,94 @@
+@use '../../../../../styles/variables' as v;
+@use '../../../../../styles/mixins' as m;
+
+.admin-dashboard {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-6;
+  width: 100%;
+
+  &__title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-2xl;
+    font-weight: v.$fw-bold;
+    color: v.$text;
+    margin: 0;
+  }
+
+  &__metrics {
+    @include m.flex(row, flex-start, flex-start);
+    gap: v.$space-4;
+    flex-wrap: wrap;
+  }
+
+  &__activity {
+    @include m.flex(column, flex-start, flex-start);
+    gap: v.$space-3;
+    width: 100%;
+  }
+
+  &__section-title {
+    font-family: v.$font-body;
+    font-size: v.$font-size-xl;
+    font-weight: v.$fw-semibold;
+    color: v.$text;
+    margin: 0;
+  }
+}
+
+// ── Metric Card ───────────────────────────────────────────────────────────────
+
+.metric-card {
+  @include m.card;
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-2;
+  padding: v.$space-4 v.$space-5;
+  min-width: 160px;
+
+  &__label { @include m.label; }
+
+  &__value {
+    font-family: v.$font-data;
+    font-size: v.$font-size-metric;
+    font-weight: v.$fw-bold;
+    line-height: 1;
+
+    &--blue   { color: v.$accent; }
+    &--purple { color: v.$purple; }
+    &--green  { color: v.$success; }
+    &--yellow { color: v.$warning; }
+  }
+}
+
+// ── Activity List ─────────────────────────────────────────────────────────────
+
+.activity-list {
+  @include m.flex(column, flex-start, flex-start);
+  gap: v.$space-2;
+  width: 100%;
+}
+
+.activity-item {
+  @include m.card;
+  @include m.flex(row, flex-start, center);
+  gap: v.$space-3;
+  padding: v.$space-3 v.$space-4;
+  width: 100%;
+
+  &__dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+
+    &--completed { background: v.$success; }
+    &--started   { background: v.$accent; }
+    &--overdue   { background: v.$danger; }
+    &--invite    { background: v.$warning; }
+  }
+
+  &__text {
+    font-family: v.$font-body;
+    font-size: v.$font-size-md;
+    color: v.$text-muted;
+  }
+}
